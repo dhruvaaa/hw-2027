@@ -1,0 +1,44 @@
+* Module: The main container for a hardware block. Starts with "module" 
+  and ends with "endmodule" (no semicolon at the end).
+* Ports: The input and output pins of your module.
+* Inputs: Always act as wires inside the module.
+* Outputs: Act as wires by default. Add "reg" if you plan to update 
+  the output inside an "always" block.
+* WIRE (Connection):
+  - Acts like a physical wire connecting two points.
+  - Cannot store a value on its own.
+  - Driven by "assign" statements or connected to module outputs.
+
+* REG (Variable):
+  - Holds its last assigned value until told to change.
+  - Does NOT always create a memory flip-flop (can still be plain gates).
+  - Driven ONLY inside "always" or "initial" blocks.
+* ASSIGN (Continuous):
+  - Used for simple, direct logic gates.
+  - Updates automatically whenever an input changes.
+  - Target signal MUST be a "wire".
+  - Cannot use "if/else" or "case" statements here.
+
+* ALWAYS (Procedural):
+  - Used for complex logic (if/else, case) or clocked memory.
+  - Runs only when a trigger event happens (like a clock edge or input 
+    change).
+  - Target signal MUST be a "reg".
+  - Two main modes:
+      1. Combinational logic: Triggers on any input change. Use "=" 
+         (blocking assignment).
+      2. Sequential flip-flops: Triggers on a clock edge. Use "<=" 
+         (non-blocking assignment).
+A bus bundles multiple wires together under one name.
+
+* Format: [MSB : LSB] (Most Significant Bit to Least Significant Bit).
+* Example [7:0]: An 8-bit bus where bit 7 is the leftmost (highest) bit 
+  and bit 0 is the rightmost (lowest) bit.
+* Sizing Rule: Put the bus size BEFORE the signal name when declaring 
+  it, and AFTER the name when picking specific bits.
+* Picking Bits:
+  - Single bit: Pick one index (e.g., bit 0 for the lowest bit).
+  - Slice: Pick a range (e.g., [7:4] for the top half of an 8-bit bus).
+* Combining & Repeating:
+  - Curly braces { } join smaller signals into one big bus.
+  - Double curly braces {{ }} repeat a bit or bus multiple times.
