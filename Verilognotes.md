@@ -7,3 +7,12 @@
 ### SIGNED COUNTER - just add signed keyword before inputs and outputs (output reg signed) (use 4'sd)
 ### Modulo= define parameter MAX (give it length 3:0) then else ifs
 ### Accumulator adds a variable input d to its old stored value (q <= q + d) on every clock edge
+### Shift left register- si,so(not reg) one bit. instantiate reg q (register lenth) take first bit of q as output and join rest q with si every clock. assign so as q[7]
+
+### Note: Assign should be used ONLY outside always
+
+### SIPO - just change q[7] to q
+
+### Latch in mux - just leave one select incomplete (forces to remember the last value)
+
+### Priority encoder - 
