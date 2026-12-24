@@ -47,3 +47,9 @@ Same for fifo
        16   $_SDFFE_PP0P_
         4   $_XNOR_
         6   $_XOR_
+
+Now for generating Netlist
+dfflibmap -liberty NangateOpenCellLibrary_typical.lib (cell library)
+abc -liberty NangateOpenCellLibrary_typical.lib
+stat -liberty NangateOpenCellLibrary_typical.lib
+write_verilog -noattr sync_fifo_mapped.v
