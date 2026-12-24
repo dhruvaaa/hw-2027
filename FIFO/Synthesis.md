@@ -53,3 +53,13 @@ dfflibmap -liberty NangateOpenCellLibrary_typical.lib (cell library)
 abc -liberty NangateOpenCellLibrary_typical.lib
 stat -liberty NangateOpenCellLibrary_typical.lib
 write_verilog -noattr sync_fifo_mapped.v
+
+
+OpenSTA part
+cd ~/OpenSTA
+./build/sta
+read_liberty ~/yosys_codes/NangateOpenCellLibrary_typical.lib
+read_verilog ~/yosys_codes/sync_fifo_mapped.v
+link_design sync_fifo_8x8
+create_clock -name clk -period 10 [get_ports clk]
+report_checks
