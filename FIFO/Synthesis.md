@@ -25,3 +25,25 @@ stat
        10   $_XOR_
 
 Same for fifo
+
+        +----------Local Count, excluding submodules.
+        |
+      150 wires
+      259 wire bits
+       18 public wires
+       94 public wire bits
+        8 ports
+       22 port bits
+      225 cells
+        9   $_ANDNOT_
+       39   $_AND_
+       64   $_DFFE_PP_
+       27   $_MUX_
+       37   $_NAND_
+        5   $_NOR_
+        3   $_NOT_
+       13   $_ORNOT_
+        2   $_OR_
+       16   $_SDFFE_PP0P_
+        4   $_XNOR_
+        6   $_XOR_
