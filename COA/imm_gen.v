@@ -15,4 +15,4 @@ module imm_gen (
                 imm_ext = 32'd0;
     endcase
   end
-endmodules
+endmodule
